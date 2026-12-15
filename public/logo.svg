@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ecd29b"/>
+      <stop offset="0.55" stop-color="#c39a5b"/>
+      <stop offset="1" stop-color="#9c7438"/>
+    </linearGradient>
+  </defs>
+  <rect width="1024" height="1024" fill="#0f4c3a"/>
+  <path d="M352 700 V420 A160 160 0 0 1 672 420 V700" fill="none" stroke="url(#g)" stroke-width="14" stroke-linecap="round"/>
+  <path d="M383 700 V426 A129 129 0 0 1 641 426 V700" fill="none" stroke="url(#g)" stroke-width="4" opacity="0.7"/>
+  <text x="512" y="640" text-anchor="middle" font-family="Didot, 'Bodoni 72', Georgia, serif" font-size="300" fill="url(#g)">L</text>
+  <text x="512" y="800" text-anchor="middle" font-family="Didot, 'Bodoni 72', Georgia, serif" font-size="78" letter-spacing="18" fill="#f3e2bd">LORAMIS</text>
+  <text x="512" y="852" text-anchor="middle" font-family="'Helvetica Neue', Arial, sans-serif" font-size="24" letter-spacing="10" fill="#c39a5b">LUXURY BOUTIQUE</text>
+</svg>

@@ -120,3 +120,10 @@ export function openLink(url) {
 }
 
 const isDark = () => document.documentElement.dataset.theme === 'dark'
+
+// Ilova chatdagi klaviatura tugmasidan ochilgan bo'lsa, buyurtmani to'g'ridan-to'g'ri botga yuborish mumkin
+export const canSendData = () => isTelegram && !tg.initDataUnsafe?.query_id
+
+export function sendDataToBot(payload) {
+  tg.sendData(JSON.stringify(payload))
+}

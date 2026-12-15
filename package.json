@@ -7,7 +7,8 @@
     "dev": "vite --host",
     "build": "vite build",
     "preview": "vite preview --host",
-    "deploy": "vite build && cd dist && touch .nojekyll && git init -q -b gh-pages && git add -A && git commit -q -m deploy && git push -q -f https://github.com/ibrohimbek1401-lab/loramis-mini-app.git gh-pages && rm -rf .git"
+    "deploy": "vite build && cd dist && touch .nojekyll && git init -q -b gh-pages && git add -A && git commit -q -m deploy && git push -q -f https://github.com/ibrohimbek1401-lab/loramis-mini-app.git gh-pages && rm -rf .git",
+    "bot": "node bot/bot.js"
   },
   "dependencies": {
     "framer-motion": "^15.0.3",

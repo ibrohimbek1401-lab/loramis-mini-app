@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { Icon, ProductImage, QtyStepper, Switch, money } from '../components/ui'
 import { getProduct } from '../data/products'
 import { ORDER_BUMP } from '../config'
-import { canRequestPhone, haptic, requestPhone, useMainButton } from '../lib/telegram'
+import { canRequestPhone, canSendData, haptic, requestPhone, sendDataToBot, useMainButton } from '../lib/telegram'
 import { submitOrder } from '../lib/api'
 import { useShop } from '../store/ShopContext'
 
@@ -51,11 +51,21 @@ export default function Cart() {
       document.getElementById(errs.phone ? 'f-phone' : 'f-address')?.scrollIntoView({ behavior: 'smooth', block: 'center' })
       return
     }
+    const details = { phone, address: address.trim(), payment }
+    localStorage.setItem(CONTACT_KEY, JSON.stringify({ phone, address: address.trim() }))
+
+    // Chatdagi «🛍 Do'kon» tugmasidan ochilgan: buyurtma botga boradi (ilova yopiladi)
+    if (canSendData()) {
+      const items = cart.map((l) => [l.productId, l.size, l.ci, l.qty])
+      const order = placeOrder(details)
+      haptic.success()
+      sendDataToBot({ id: order.id, i: items, b: bump, p: phone, a: details.address, m: payment })
+      return
+    }
+
     setLoading(true)
     try {
-      const details = { phone, address: address.trim(), payment }
       await submitOrder({ ...details, items: cart, bump, total: totals.total })
-      localStorage.setItem(CONTACT_KEY, JSON.stringify({ phone, address: address.trim() }))
       const order = placeOrder(details)
       haptic.success()
       setDone(order)

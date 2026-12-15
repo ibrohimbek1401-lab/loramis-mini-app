@@ -33,7 +33,10 @@ export default function Home() {
       {/* Salomlashuv + til + rejim */}
       <header className="px-4 pt-safe">
         <div className="flex items-center justify-between gap-3 pt-1">
-          <div className="font-serif text-[22px] font-bold tracking-wide text-ink">{BRAND.name}</div>
+          <div className="flex items-center gap-2">
+            <img src={`${import.meta.env.BASE_URL}logo.png`} alt="" className="h-9 w-9 rounded-full" />
+            <span className="font-serif text-[22px] font-bold tracking-wide text-ink">{BRAND.name}</span>
+          </div>
           <div className="flex items-center gap-2">
             <LangToggle />
             <ThemeToggle />

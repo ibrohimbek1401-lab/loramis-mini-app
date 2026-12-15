@@ -5,9 +5,9 @@
 export const ABAYA_SIZES = ['S', 'M', 'L', 'XL', '2XL', '3XL', '4XL', '5XL']
 export const HIJAB_SIZES = ['Standart', 'Oversize']
 
-export const CATEGORIES = ['all', 'abaya', 'hijab', 'daily', 'festive', 'plus', 'sale']
+export const CATEGORIES = ['all', 'abaya', 'hijab', 'sale']
 
-export const img = (name) => `${import.meta.env.BASE_URL}products/${name}.jpg`
+export const img = (name) => `${import.meta.env?.BASE_URL ?? "/"}products/${name}.jpg`
 
 const BLACK = { uz: 'Qora', ru: 'Чёрный' }
 const NAVY = { uz: 'To‘q ko‘k', ru: 'Тёмно-синий' }
