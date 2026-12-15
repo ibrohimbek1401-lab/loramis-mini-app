@@ -1,7 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
 import { getProduct, defaultSizeFor } from '../data/products'
 import { ORDER_BUMP } from '../config'
-import { applyTheme, getScheme, haptic } from '../lib/telegram'
+import { applyTheme, haptic } from '../lib/telegram'
 import { detectLang, makeT, makeTr } from '../i18n'
 
 const ShopContext = createContext(null)
@@ -30,7 +30,9 @@ export function ShopProvider({ children }) {
   const [savedSize, setSavedSize] = usePersisted('loramis.size', 'M')
   const [bump, setBump] = usePersisted('loramis.bump', false)
   const [lang, setLang] = usePersisted('loramis.lang', detectLang)
-  const [theme, setTheme] = usePersisted('loramis.theme', getScheme)
+  const [theme, setTheme] = usePersisted('loramis.theme', 'dark')
+  const [favs, setFavs] = usePersisted('loramis.favs', [])
+  const toggleFav = useCallback((id) => { haptic.select(); setFavs((f) => (f.includes(id) ? f.filter((x) => x !== id) : [...f, id])) }, [setFavs])
 
   useEffect(() => applyTheme(theme), [theme])
 
@@ -134,7 +136,7 @@ export function ShopProvider({ children }) {
   )
 
   const value = {
-    lang, setLang, t, tr, theme, setTheme,
+    lang, setLang, t, tr, theme, setTheme, favs, toggleFav,
     cart, orders, savedSize, setSavedSize, bump, setBump,
     tab, setTab, category, setCategory,
     sheetProductId, openProduct: setSheetProductId, closeProduct: () => setSheetProductId(null),

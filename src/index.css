@@ -17,13 +17,13 @@
 }
 
 [data-theme="dark"] {
-  --bg: #140c0e;
-  --surface: #1f1417;
-  --surface-2: #2b1d21;
-  --ink: #f5e9dc;
-  --muted: #ab958a;
-  --line: #3b2a2e;
-  --gold: #d9b26a;
+  --bg: #110a0c;
+  --surface: #1b1014;
+  --surface-2: #26171c;
+  --ink: #f6ece0;
+  --muted: #a8958b;
+  --line: #3d262d;
+  --gold: #dcb771;
   --gold-soft: #4a3922;
   --emerald: #9c3045;
   --emerald-soft: #3a1a21;
@@ -92,4 +92,13 @@ button {
 
 .gold-ring {
   background: conic-gradient(from 210deg, #e9cf98, #b48a4e, #7a5a2c, #e9cf98, #b48a4e);
+}
+
+.hero-glow {
+  background:
+    radial-gradient(120% 80% at 50% 0%, color-mix(in srgb, var(--emerald) 55%, transparent) 0%, transparent 70%),
+    var(--bg);
+}
+.logo-glow {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--gold) 70%, transparent), 0 0 40px 6px color-mix(in srgb, var(--gold) 35%, transparent);
 }
