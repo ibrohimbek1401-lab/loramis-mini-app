@@ -1,7 +1,7 @@
 // Loramis Telegram bot — tashqi kutubxonalarsiz (Node 20+).
 // Ishga tushirish:  1) bot/.env.example → bot/.env qilib nusxalang va to'ldiring
 //                   2) npm run bot
-import { readFileSync, writeFileSync, existsSync } from 'node:fs'
+import { readFileSync, writeFileSync, existsSync, statSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { T, INSTAGRAM } from './texts.js'
 import { getProduct } from '../src/data/products.js'
@@ -81,11 +81,14 @@ export function createBot({ api, store, adminChatId, webAppUrl = DEFAULT_WEBAPP,
     const t = T[langOf(from)]
     const caption = t.welcome(esc(from.first_name || ''))
     const params = { chat_id: chatId, caption, parse_mode: 'HTML', reply_markup: langButtons }
-    if (store.data.logoFileId) {
+    // Logo fayli o'zgarsa (hajmi/vaqti), Telegram'dagi eski nusxa ishlatilmaydi
+    const stamp = logoPath && existsSync(logoPath) ? `${statSync(logoPath).size}-${statSync(logoPath).mtimeMs}` : null
+    if (store.data.logoFileId && store.data.logoStamp === stamp) {
       await api('sendPhoto', { ...params, photo: store.data.logoFileId })
-    } else if (logoPath && existsSync(logoPath)) {
+    } else if (stamp) {
       const msg = await api('sendPhoto', params, { field: 'photo', path: logoPath, name: 'logo.png' })
       store.data.logoFileId = msg.photo?.at(-1)?.file_id ?? null
+      store.data.logoStamp = stamp
     } else {
       await api('sendMessage', { chat_id: chatId, text: caption, parse_mode: 'HTML', reply_markup: langButtons })
     }
