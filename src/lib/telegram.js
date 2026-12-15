@@ -1,6 +1,6 @@
 // Telegram WebApp SDK uchun yupqa qobiq.
 // Brauzerda (Telegramdan tashqarida) ham xatosiz ishlaydi.
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 
 export const tg = typeof window !== 'undefined' ? window.Telegram?.WebApp : undefined
 export const isTelegram = Boolean(tg && tg.initData)
@@ -12,12 +12,11 @@ export function initTelegram() {
   tg.ready()
   tg.expand()
   if (atLeast('7.7')) tg.disableVerticalSwipes() // bottom sheet surilganda ilova yopilmasin
-  applyChrome()
-  tg.onEvent('themeChanged', applyChrome)
 }
 
-function applyChrome() {
-  const dark = getScheme() === 'dark'
+// Kun/tun rejimini qo'llash (ilova ichidagi tugma yoki Telegram mavzusi)
+export function applyTheme(scheme) {
+  const dark = scheme === 'dark'
   document.documentElement.dataset.theme = dark ? 'dark' : 'light'
   const bg = dark ? '#15110d' : '#f6efe4'
   if (atLeast('6.1')) {
@@ -74,8 +73,8 @@ export function useMainButton({ text, visible, onClick, loading = false, disable
     if (!visible) return void mb.hide()
     mb.setParams({
       text,
-      color: getScheme() === 'dark' ? '#d2ab6c' : '#0f4c3a',
-      text_color: getScheme() === 'dark' ? '#15110d' : '#ffffff',
+      color: isDark() ? '#d2ab6c' : '#0f4c3a',
+      text_color: isDark() ? '#15110d' : '#ffffff',
       is_active: !disabled,
       is_visible: true,
     })
@@ -120,14 +119,4 @@ export function openLink(url) {
   window.open(url, '_blank', 'noopener')
 }
 
-export function useScheme() {
-  const [scheme, setScheme] = useState(getScheme)
-  useEffect(() => {
-    document.documentElement.dataset.theme = scheme
-    if (!isTelegram) return
-    const fn = () => setScheme(tg.colorScheme)
-    tg.onEvent('themeChanged', fn)
-    return () => tg.offEvent('themeChanged', fn)
-  }, [scheme])
-  return scheme
-}
+const isDark = () => document.documentElement.dataset.theme === 'dark'

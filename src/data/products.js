@@ -1,33 +1,21 @@
-// Mock mahsulotlar. `images` maydoniga haqiqiy rasm URL'larini qo'ysangiz,
-// illyustratsiya o'rniga rasm ko'rsatiladi (har bir rang uchun alohida).
+// Mahsulotlar. Matnlar ikki tilda: { uz, ru }.
+// Rasmlar: public/products/ (do'kon Instagram kadrlaridan kesilgan, vaqtinchalik).
+// Original suratlar kelganda shu fayllarni xuddi shu nom bilan almashtiring.
 
 export const ABAYA_SIZES = ['S', 'M', 'L', 'XL', '2XL', '3XL', '4XL', '5XL']
 export const HIJAB_SIZES = ['Standart', 'Oversize']
 
-export const CATEGORIES = [
-  { id: 'all', label: 'Barchasi' },
-  { id: 'abaya', label: 'Abayalar' },
-  { id: 'hijab', label: 'Hijob va Ro‘mollar' },
-  { id: 'daily', label: 'Kundalik obraz' },
-  { id: 'festive', label: 'Bayramona' },
-  { id: 'plus', label: 'Plus Size (2XL–5XL)' },
-  { id: 'sale', label: 'Chegirmalar' },
-]
+export const CATEGORIES = ['all', 'abaya', 'hijab', 'daily', 'festive', 'plus', 'sale']
 
-const DEFAULT_TRUST = [
-  { icon: '🛡️', text: 'Razmer to‘g‘ri kelmasa, bepul almashtirib beramiz' },
-  { icon: '🚚', text: 'O‘zbekiston bo‘ylab tezkor yetkazib berish' },
-  { icon: '✨', text: '100% sifatli chok va original mato kafolati' },
-]
-
-// Rasmlar: public/products/ (do'kon Instagram kadrlaridan kesilgan, vaqtinchalik past sifat).
-// Original suratlar kelganda shu fayllarni almashtiring — kodni o'zgartirish shart emas.
 export const img = (name) => `${import.meta.env.BASE_URL}products/${name}.jpg`
+
+const BLACK = { uz: 'Qora', ru: 'Чёрный' }
+const NAVY = { uz: 'To‘q ko‘k', ru: 'Тёмно-синий' }
 
 export const products = [
   {
     id: 'velvet',
-    name: 'Baxmal abaya',
+    name: { uz: 'Baxmal abaya', ru: 'Бархатная абая' },
     kind: 'abaya',
     variant: 'velvet',
     oldPrice: 69,
@@ -36,56 +24,56 @@ export const products = [
     sizes: ABAYA_SIZES,
     lowStock: ['5XL'],
     colors: [
-      { name: 'Olxo‘ri', hex: '#4a2a33', hijab: '#5a3540' },
-      { name: 'To‘q ko‘k', hex: '#1f2a4a', hijab: '#2b375c' },
-      { name: 'Qora', hex: '#17151a', hijab: '#222026' },
+      { name: { uz: 'Olxo‘ri', ru: 'Сливовый' }, hex: '#4a2a33', hijab: '#5a3540' },
+      { name: NAVY, hex: '#1f2a4a', hijab: '#2b375c' },
+      { name: BLACK, hex: '#17151a', hijab: '#222026' },
     ],
     images: [img('velvet-plum'), img('velvet-navy'), img('velvet-black')],
-    badge: 'Xit',
+    badge: { uz: 'Xit', ru: 'Хит' },
     features: [
-      'Matosi: Yumshoq, tovlanuvchi premium baxmal',
-      'Komplektda: Abaya + mos rangdagi shifon hijob',
-      'Barcha qomatlarga mos erkin va nafis bichim',
+      { uz: 'Matosi: Yumshoq, tovlanuvchi premium baxmal', ru: 'Ткань: мягкий переливающийся премиум-бархат' },
+      { uz: 'Komplektda: Abaya + mos rangdagi shifon hijob', ru: 'В комплекте: абая + шифоновый хиджаб в тон' },
+      { uz: 'Barcha qomatlarga mos erkin va nafis bichim', ru: 'Свободный изящный крой для любой фигуры' },
     ],
   },
   {
     id: 'atlas-blue',
-    name: 'Atlas abaya',
+    name: { uz: 'Atlas abaya', ru: 'Атласная абая' },
     kind: 'abaya',
     variant: 'kimono',
     oldPrice: 49,
     price: 38,
     tags: ['abaya', 'daily', 'plus'],
     sizes: ABAYA_SIZES,
-    colors: [{ name: 'Moviy-kulrang', hex: '#7d93ad', hijab: '#a9bad0' }],
+    colors: [{ name: { uz: 'Moviy-kulrang', ru: 'Серо-голубой' }, hex: '#7d93ad', hijab: '#a9bad0' }],
     images: [img('atlas-blue')],
-    badge: 'Yangi',
+    badge: { uz: 'Yangi', ru: 'Новинка' },
     features: [
-      'Matosi: Nafas oluvchi, g‘ijimlanmaydigan atlas-krepp',
-      'Komplektda: Abaya + mos rangdagi shifon hijob',
-      'Yengil va erkin bichim — kundalik uchun qulay',
+      { uz: 'Matosi: Nafas oluvchi, g‘ijimlanmaydigan atlas-krepp', ru: 'Ткань: дышащий немнущийся атлас-креп' },
+      { uz: 'Komplektda: Abaya + mos rangdagi shifon hijob', ru: 'В комплекте: абая + шифоновый хиджаб в тон' },
+      { uz: 'Yengil va erkin bichim — kundalik uchun qulay', ru: 'Лёгкий свободный крой — удобно каждый день' },
     ],
   },
   {
     id: 'daily-black',
-    name: 'Kundalik qora abaya',
+    name: { uz: 'Kundalik qora abaya', ru: 'Повседневная чёрная абая' },
     kind: 'abaya',
     variant: 'plain',
     oldPrice: 39,
     price: 29,
     tags: ['abaya', 'daily', 'plus', 'sale'],
     sizes: ABAYA_SIZES,
-    colors: [{ name: 'Qora', hex: '#1d1a1c', hijab: '#2a2629' }],
+    colors: [{ name: BLACK, hex: '#1d1a1c', hijab: '#2a2629' }],
     images: [img('daily-black')],
     features: [
-      'Matosi: Zich, g‘ijimlanmaydigan krepp',
-      'Komplektda: Abaya + shifon hijob',
-      'Har qanday sumka va poyabzalga mos klassika',
+      { uz: 'Matosi: Zich, g‘ijimlanmaydigan krepp', ru: 'Ткань: плотный немнущийся креп' },
+      { uz: 'Komplektda: Abaya + shifon hijob', ru: 'В комплекте: абая + шифоновый хиджаб' },
+      { uz: 'Har qanday sumka va poyabzalga mos klassika', ru: 'Классика к любой сумке и обуви' },
     ],
   },
   {
     id: 'beaded-velvet',
-    name: 'Munchoqli baxmal abaya',
+    name: { uz: 'Munchoqli baxmal abaya', ru: 'Бархатная абая с бусинами' },
     kind: 'abaya',
     variant: 'embroidery',
     oldPrice: 75,
@@ -93,104 +81,104 @@ export const products = [
     tags: ['abaya', 'festive'],
     sizes: ABAYA_SIZES,
     lowStock: ['S', '4XL'],
-    colors: [{ name: 'Qora', hex: '#17151a', hijab: '#222026' }],
+    colors: [{ name: BLACK, hex: '#17151a', hijab: '#222026' }],
     images: [img('beaded-velvet')],
-    badge: 'Premium',
+    badge: { uz: 'Premium', ru: 'Премиум' },
     features: [
-      'Matosi: Premium baxmal, qo‘lda tikilgan munchoqlar',
-      'Komplektda: Abaya + atlas hijob',
-      'Bayram va to‘ylar uchun hashamatli bichim',
+      { uz: 'Matosi: Premium baxmal, qo‘lda tikilgan munchoqlar', ru: 'Ткань: премиум-бархат, бусины ручной работы' },
+      { uz: 'Komplektda: Abaya + atlas hijob', ru: 'В комплекте: абая + атласный хиджаб' },
+      { uz: 'Bayram va to‘ylar uchun hashamatli bichim', ru: 'Роскошный крой для праздников и свадеб' },
     ],
   },
   {
     id: 'pattern-velvet',
-    name: 'Naqshli baxmal abaya',
+    name: { uz: 'Naqshli baxmal abaya', ru: 'Бархатная абая с узором' },
     kind: 'abaya',
     variant: 'velvet',
     oldPrice: 72,
     price: 54,
     tags: ['abaya', 'festive', 'plus'],
     sizes: ABAYA_SIZES,
-    colors: [{ name: 'Qora', hex: '#1a1a22', hijab: '#26262e' }],
+    colors: [{ name: BLACK, hex: '#1a1a22', hijab: '#26262e' }],
     images: [img('pattern-velvet')],
     features: [
-      'Matosi: Bo‘rttirma naqshli yumshoq baxmal',
-      'Komplektda: Abaya + shifon hijob',
-      'Erkin bichim — 2XL–5XL uchun ham mos',
+      { uz: 'Matosi: Bo‘rttirma naqshli yumshoq baxmal', ru: 'Ткань: мягкий бархат с тиснёным узором' },
+      { uz: 'Komplektda: Abaya + shifon hijob', ru: 'В комплекте: абая + шифоновый хиджаб' },
+      { uz: 'Erkin bichim — 2XL–5XL uchun ham mos', ru: 'Свободный крой — подходит и для 2XL–5XL' },
     ],
   },
   {
     id: 'lace-sleeve',
-    name: 'Kashtali yengli abaya',
+    name: { uz: 'Kashtali yengli abaya', ru: 'Абая с кружевными рукавами' },
     kind: 'abaya',
     variant: 'velvet',
     oldPrice: 65,
     price: 49,
     tags: ['abaya', 'festive', 'sale'],
     sizes: ABAYA_SIZES,
-    colors: [{ name: 'Qora', hex: '#141316', hijab: '#201e23' }],
+    colors: [{ name: BLACK, hex: '#141316', hijab: '#201e23' }],
     images: [img('lace-sleeve')],
-    badge: 'Yangi',
+    badge: { uz: 'Yangi', ru: 'Новинка' },
     features: [
-      'Matosi: Baxmal, yenglarida nozik kashta',
-      'Komplektda: Abaya + shifon hijob',
-      'Kashtali manjetlar — nafis va o‘ziga xos detal',
+      { uz: 'Matosi: Baxmal, yenglarida nozik kashta', ru: 'Ткань: бархат, нежная вышивка на рукавах' },
+      { uz: 'Komplektda: Abaya + shifon hijob', ru: 'В комплекте: абая + шифоновый хиджаб' },
+      { uz: 'Kashtali manjetlar — nafis va o‘ziga xos detal', ru: 'Кружевные манжеты — изящная деталь' },
     ],
   },
   {
     id: 'silk-hijab',
-    name: 'Shoyi hijob',
+    name: { uz: 'Shoyi ro‘mol', ru: 'Шёлковый платок' },
     kind: 'hijab',
     oldPrice: 15,
     price: 11,
     tags: ['hijab', 'daily', 'festive', 'sale'],
     sizes: HIJAB_SIZES,
-    colors: [{ name: 'To‘q ko‘k', hex: '#1f2a4a' }],
+    colors: [{ name: NAVY, hex: '#1f2a4a' }],
     images: [img('silk-hijab-navy')],
     features: [
-      'Matosi: Yengil, sirpanmaydigan tabiiy shoyi',
-      'O‘lchami: 180×70 sm — har xil bog‘lashga qulay',
-      'Barcha abayalar bilan uyg‘un',
+      { uz: 'Matosi: Yengil, sirpanmaydigan tabiiy shoyi', ru: 'Ткань: лёгкий нескользящий натуральный шёлк' },
+      { uz: 'O‘lchami: 180×70 sm — har xil bog‘lashga qulay', ru: 'Размер: 180×70 см — удобно завязывать по-разному' },
+      { uz: 'Barcha abayalar bilan uyg‘un', ru: 'Гармонирует со всеми абаями' },
     ],
   },
   {
     id: 'ready-hijab',
-    name: 'Tayyor hijob (paketda)',
+    name: { uz: 'Tayyor hijob (paketda)', ru: 'Готовый хиджаб (в упаковке)' },
     kind: 'hijab',
     oldPrice: 12,
     price: 9,
     tags: ['hijab', 'daily', 'sale'],
     sizes: HIJAB_SIZES,
     colors: [
-      { name: 'To‘q ko‘k', hex: '#2b3a5c' },
-      { name: 'Bej', hex: '#d9c6ae' },
+      { name: NAVY, hex: '#2b3a5c' },
+      { name: { uz: 'Bej', ru: 'Бежевый' }, hex: '#d9c6ae' },
     ],
     images: [img('ready-hijab'), img('ready-hijab')],
-    badge: 'Paketda',
+    badge: { uz: 'Paketda', ru: 'В упаковке' },
     features: [
-      'Matosi: Cho‘ziluvchan, nafas oluvchi jersey',
-      'Tayyor shakl — bog‘lash va to‘g‘nog‘ich shart emas',
-      'Dazmol talab qilmaydi — kundalik uchun ideal',
+      { uz: 'Matosi: Cho‘ziluvchan, nafas oluvchi jersey', ru: 'Ткань: тянущийся дышащий джерси' },
+      { uz: 'Tayyor shakl — bog‘lash va to‘g‘nog‘ich shart emas', ru: 'Готовая форма — без завязок и булавок' },
+      { uz: 'Dazmol talab qilmaydi — kundalik uchun ideal', ru: 'Не требует глажки — идеально на каждый день' },
     ],
   },
   {
     id: 'knit-navy',
-    name: 'Trikotaj sviter',
+    name: { uz: 'Trikotaj sviter', ru: 'Трикотажный свитер' },
     kind: 'abaya',
     variant: 'plain',
     oldPrice: 35,
     price: 27,
     tags: ['daily', 'plus', 'sale'],
     sizes: ABAYA_SIZES,
-    colors: [{ name: 'To‘q ko‘k', hex: '#24305a', hijab: '#2b375c' }],
+    colors: [{ name: NAVY, hex: '#24305a', hijab: '#2b375c' }],
     images: [img('knit-navy')],
     features: [
-      'Matosi: Yumshoq, issiq trikotaj',
-      'Erkin oversize bichim — yubka va abaya bilan mos',
-      'Kundalik qishki obraz uchun',
+      { uz: 'Matosi: Yumshoq, issiq trikotaj', ru: 'Ткань: мягкий тёплый трикотаж' },
+      { uz: 'Erkin oversize bichim — yubka va abaya bilan mos', ru: 'Свободный oversize — с юбкой и абаей' },
+      { uz: 'Kundalik qishki obraz uchun', ru: 'Для повседневного зимнего образа' },
     ],
   },
-].map((p) => ({ ...p, trust: DEFAULT_TRUST }))
+]
 
 export const getProduct = (id) => products.find((p) => p.id === id)
 

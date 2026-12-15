@@ -1,7 +1,8 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
 import { getProduct, defaultSizeFor } from '../data/products'
 import { ORDER_BUMP } from '../config'
-import { haptic } from '../lib/telegram'
+import { applyTheme, getScheme, haptic } from '../lib/telegram'
+import { detectLang, makeT, makeTr } from '../i18n'
 
 const ShopContext = createContext(null)
 
@@ -9,9 +10,9 @@ function usePersisted(key, initial) {
   const [value, setValue] = useState(() => {
     try {
       const raw = localStorage.getItem(key)
-      return raw ? JSON.parse(raw) : initial
+      return raw ? JSON.parse(raw) : typeof initial === 'function' ? initial() : initial
     } catch {
-      return initial
+      return typeof initial === 'function' ? initial() : initial
     }
   })
   useEffect(() => {
@@ -20,18 +21,26 @@ function usePersisted(key, initial) {
   return [value, setValue]
 }
 
-const lineKey = (productId, size, color) => `${productId}|${size}|${color}`
+// Savatcha qatori: mahsulot + razmer + rang indeksi
+const lineKey = (productId, size, ci) => `${productId}|${size}|${ci}`
 
 export function ShopProvider({ children }) {
-  const [cart, setCart] = usePersisted('loramis.cart', [])
+  const [cart, setCart] = usePersisted('loramis.cart.v2', [])
+  const [orders, setOrders] = usePersisted('loramis.orders.v2', [])
+  const [savedSize, setSavedSize] = usePersisted('loramis.size', 'M')
+  const [bump, setBump] = usePersisted('loramis.bump', false)
+  const [lang, setLang] = usePersisted('loramis.lang', detectLang)
+  const [theme, setTheme] = usePersisted('loramis.theme', getScheme)
 
-  // Katalogdan olib tashlangan mahsulotlar savatchada qolib ketmasin
+  useEffect(() => applyTheme(theme), [theme])
+
+  const t = useMemo(() => makeT(lang), [lang])
+  const tr = useMemo(() => makeTr(lang), [lang])
+
+  // Katalogdan olib tashlangan mahsulotlar savatchada qolmasin
   useEffect(() => {
     setCart((prev) => (prev.every((l) => getProduct(l.productId)) ? prev : prev.filter((l) => getProduct(l.productId))))
   }, []) // eslint-disable-line react-hooks/exhaustive-deps
-  const [orders, setOrders] = usePersisted('loramis.orders', [])
-  const [savedSize, setSavedSize] = usePersisted('loramis.size', 'M')
-  const [bump, setBump] = usePersisted('loramis.bump', false)
 
   // UI holati
   const [tab, setTab] = useState('home')
@@ -39,26 +48,23 @@ export function ShopProvider({ children }) {
   const [sheetProductId, setSheetProductId] = useState(null)
   const [toast, setToast] = useState(null)
 
-  const showToast = useCallback((text) => {
-    setToast({ text, id: Date.now() })
-  }, [])
+  const showToast = useCallback((text) => setToast({ text, id: Date.now() }), [])
 
   useEffect(() => {
     if (!toast) return
-    const t = setTimeout(() => setToast(null), 1800)
-    return () => clearTimeout(t)
+    const id = setTimeout(() => setToast(null), 1800)
+    return () => clearTimeout(id)
   }, [toast])
 
   const addItem = useCallback(
-    (productId, { size, color, qty = 1 } = {}) => {
+    (productId, { size, ci = 0, qty = 1 } = {}) => {
       const p = getProduct(productId)
       const s = size || defaultSizeFor(p, savedSize)
-      const c = color || p.colors[0].name
-      const key = lineKey(productId, s, c)
+      const key = lineKey(productId, s, ci)
       setCart((prev) => {
         const found = prev.find((l) => l.key === key)
         if (found) return prev.map((l) => (l.key === key ? { ...l, qty: l.qty + qty } : l))
-        return [...prev, { key, productId, size: s, color: c, qty, addedAt: Date.now() }]
+        return [...prev, { key, productId, size: s, ci, qty, addedAt: Date.now() }]
       })
       haptic.medium()
     },
@@ -75,7 +81,7 @@ export function ShopProvider({ children }) {
 
   const removeItem = useCallback((key) => setCart((prev) => prev.filter((l) => l.key !== key)), [setCart])
 
-  // Katalog kartochkasidagi "- 1 +" uchun: mahsulotning oxirgi qo'shilgan qatorini kamaytiradi
+  // Kartochkadagi "- 1 +": mahsulotning oxirgi qo'shilgan qatorini kamaytiradi
   const decProduct = useCallback(
     (productId) => {
       haptic.select()
@@ -114,10 +120,9 @@ export function ShopProvider({ children }) {
       const order = {
         id: `LR-${String(Date.now()).slice(-6)}`,
         createdAt: new Date().toISOString(),
-        items: cart.map((l) => ({ ...l, price: getProduct(l.productId)?.price ?? 0, name: getProduct(l.productId)?.name })),
+        items: cart.map((l) => ({ ...l, price: getProduct(l.productId)?.price ?? 0 })),
         bump,
         total: totals.total,
-        status: 'Qabul qilindi',
         ...details,
       }
       setOrders((prev) => [order, ...prev])
@@ -129,6 +134,7 @@ export function ShopProvider({ children }) {
   )
 
   const value = {
+    lang, setLang, t, tr, theme, setTheme,
     cart, orders, savedSize, setSavedSize, bump, setBump,
     tab, setTab, category, setCategory,
     sheetProductId, openProduct: setSheetProductId, closeProduct: () => setSheetProductId(null),

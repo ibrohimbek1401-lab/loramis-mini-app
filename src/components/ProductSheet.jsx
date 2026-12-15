@@ -11,7 +11,7 @@ export default function ProductSheet() {
 
   useBackButton(Boolean(product), closeProduct)
 
-  // Orqa fon skrolini qulflash (katalogdagi joy saqlanadi)
+  // Orqa fon skrolini qulflash (do'kondagi joy saqlanadi)
   useEffect(() => {
     if (!product) return
     const prev = document.body.style.overflow
@@ -21,50 +21,40 @@ export default function ProductSheet() {
     }
   }, [product])
 
-  return (
-    <AnimatePresence>
-      {product && <SheetBody key={product.id} product={product} onClose={closeProduct} />}
-    </AnimatePresence>
-  )
+  return <AnimatePresence>{product && <SheetBody key={product.id} product={product} onClose={closeProduct} />}</AnimatePresence>
 }
 
 function SheetBody({ product, onClose }) {
-  const { addItem, savedSize, setTab, showToast } = useShop()
-  const [colorIdx, setColorIdx] = useState(0)
+  const { addItem, savedSize, setTab, showToast, t, tr } = useShop()
+  const [ci, setCi] = useState(0)
   const [size, setSize] = useState(() => defaultSizeFor(product, savedSize))
   const [added, setAdded] = useState(false)
   const [showTable, setShowTable] = useState(false)
   const controls = useDragControls()
-  const color = product.colors[colorIdx]
+  const color = product.colors[ci]
+  const sizeLabel = (s) => t(`size_${s}`) === `size_${s}` ? s : t(`size_${s}`)
 
-  useEffect(() => setAdded(false), [size, colorIdx])
+  useEffect(() => setAdded(false), [size, ci])
 
   const add = () => {
-    addItem(product.id, { size, color: color.name })
+    addItem(product.id, { size, ci })
     haptic.success()
     setAdded(true)
-    showToast(`${size} · ${color.name} — savatchada ✓`)
+    showToast(`${sizeLabel(size)} · ${tr(color.name)} — ${t('inCart')}`)
   }
 
-  const swipeColor = (dir) => {
-    const n = (colorIdx + dir + product.colors.length) % product.colors.length
-    setColorIdx(n)
+  const step = (dir) => {
+    setCi((ci + dir + product.colors.length) % product.colors.length)
     haptic.select()
   }
 
   return (
     <>
-      <motion.div
-        className="fixed inset-0 z-[60] bg-black/45 backdrop-blur-[3px]"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        exit={{ opacity: 0 }}
-        onClick={onClose}
-      />
+      <motion.div className="fixed inset-0 z-[60] bg-black/45 backdrop-blur-[3px]" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose} />
       <motion.div
         role="dialog"
         aria-modal
-        className="fixed inset-x-0 bottom-0 z-[61] mx-auto flex max-h-[94dvh] max-w-[560px] flex-col overflow-hidden rounded-t-[30px] bg-bg shadow-lift"
+        className="fixed inset-x-0 bottom-0 z-[61] mx-auto flex max-h-[94dvh] max-w-[560px] flex-col overflow-hidden rounded-t-[28px] bg-bg shadow-lift"
         initial={{ y: '100%' }}
         animate={{ y: 0 }}
         exit={{ y: '100%' }}
@@ -78,82 +68,74 @@ function SheetBody({ product, onClose }) {
           if (info.offset.y > 120 || info.velocity.y > 600) onClose()
         }}
       >
-        {/* Surish zonasi: tutqich + galereya */}
+        {/* Surish zonasi: tutqich + rasm */}
         <div onPointerDown={(e) => controls.start(e)} className="relative shrink-0 touch-none">
           <div className="absolute inset-x-0 top-0 z-10 flex justify-center pt-2.5">
             <span className="h-1.5 w-11 rounded-full bg-white/80 shadow" />
           </div>
-          <button onClick={onClose} onPointerDown={(e) => e.stopPropagation()} className="absolute right-4 top-4 z-10 grid h-9 w-9 place-items-center rounded-full bg-black/25 text-white backdrop-blur" aria-label="Yopish">
+          <button onClick={onClose} onPointerDown={(e) => e.stopPropagation()} className="absolute right-4 top-4 z-10 grid h-9 w-9 place-items-center rounded-full bg-black/30 text-white backdrop-blur" aria-label="×">
             <Icon.close size={18} />
           </button>
           <div className="relative h-[42dvh] max-h-[440px] overflow-hidden bg-surface-2">
             <AnimatePresence initial={false} mode="popLayout">
-              <motion.div
-                key={colorIdx}
-                initial={{ opacity: 0, scale: 1.04 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.35 }}
-                className="absolute inset-0"
-              >
-                <ProductImage product={product} colorIndex={colorIdx} className="object-[50%_20%]" />
+              <motion.div key={ci} initial={{ opacity: 0, scale: 1.04 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.3 }} className="absolute inset-0">
+                <ProductImage product={product} colorIndex={ci} className="object-[50%_20%]" />
               </motion.div>
             </AnimatePresence>
             {product.colors.length > 1 && (
               <>
-                <button onPointerDown={(e) => e.stopPropagation()} onClick={() => swipeColor(-1)} className="absolute inset-y-0 left-0 w-1/4" aria-label="Oldingi rang" />
-                <button onPointerDown={(e) => e.stopPropagation()} onClick={() => swipeColor(1)} className="absolute inset-y-0 right-0 w-1/4" aria-label="Keyingi rang" />
+                <button onPointerDown={(e) => e.stopPropagation()} onClick={() => step(-1)} className="absolute inset-y-0 left-0 w-1/4" aria-label="‹" />
+                <button onPointerDown={(e) => e.stopPropagation()} onClick={() => step(1)} className="absolute inset-y-0 right-0 w-1/4" aria-label="›" />
+                <div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 gap-1.5 rounded-full bg-black/25 px-2 py-1.5 backdrop-blur">
+                  {product.colors.map((c, i) => (
+                    <span key={i} className={`h-1.5 rounded-full bg-white transition-all ${i === ci ? 'w-5' : 'w-1.5 opacity-50'}`} />
+                  ))}
+                </div>
               </>
             )}
-            <div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 gap-1.5 rounded-full bg-black/20 px-2 py-1.5 backdrop-blur">
-              {product.colors.map((c, i) => (
-                <span key={c.name} className={`h-1.5 rounded-full bg-white transition-all ${i === colorIdx ? 'w-5' : 'w-1.5 opacity-50'}`} />
-              ))}
-            </div>
             <span className="absolute left-4 top-4 rounded-full bg-sale px-2.5 py-1 text-xs font-extrabold text-white">−{discountPct(product)}%</span>
           </div>
         </div>
 
         {/* Kontent */}
         <div className="no-scrollbar min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-6 pt-4">
-          <h2 className="font-serif text-[28px] font-semibold leading-tight text-ink">
-            {product.name} — {color.name}
-          </h2>
+          <h2 className="text-[22px] font-bold leading-tight text-ink">{tr(product.name)}</h2>
           <div className="mt-1">
             <Price product={product} size="lg" />
           </div>
 
-          {/* Rang */}
-          <div className="mt-5">
-            <div className="mb-2 text-sm font-bold text-ink">
-              Rang: <span className="font-semibold text-muted">{color.name}</span>
+          {product.colors.length > 1 && (
+            <div className="mt-5">
+              <div className="mb-2 text-sm font-bold text-ink">
+                {t('color')}: <span className="font-semibold text-muted">{tr(color.name)}</span>
+              </div>
+              <div className="flex gap-3">
+                {product.colors.map((c, i) => (
+                  <button
+                    key={i}
+                    onClick={() => {
+                      setCi(i)
+                      haptic.select()
+                    }}
+                    className={`h-14 w-11 overflow-hidden rounded-xl border-2 transition ${i === ci ? 'border-gold' : 'border-transparent opacity-80'}`}
+                    aria-label={tr(c.name)}
+                  >
+                    <ProductImage product={product} colorIndex={i} className="object-top" />
+                  </button>
+                ))}
+              </div>
             </div>
-            <div className="flex gap-3">
-              {product.colors.map((c, i) => (
-                <button
-                  key={c.name}
-                  onClick={() => {
-                    setColorIdx(i)
-                    haptic.select()
-                  }}
-                  className={`h-14 w-11 overflow-hidden rounded-xl border-2 transition ${i === colorIdx ? 'border-gold' : 'border-transparent opacity-80'}`}
-                  aria-label={c.name}
-                >
-                  <ProductImage product={product} colorIndex={i} />
-                </button>
-              ))}
-            </div>
-          </div>
+          )}
 
           {/* Razmer */}
           <div className="mt-5">
             <div className="mb-2 flex items-center justify-between">
               <span className="text-sm font-bold text-ink">
-                Razmer: <span className="font-semibold text-muted">{size}</span>
+                {t('size')}: <span className="font-semibold text-muted">{sizeLabel(size)}</span>
               </span>
               {product.kind === 'abaya' && (
                 <button onClick={() => setShowTable((v) => !v)} className="flex items-center gap-1 text-xs font-bold text-gold">
-                  <Icon.ruler size={16} /> Razmer jadvali
+                  <Icon.ruler size={16} /> {t('sizeTable')}
                 </button>
               )}
             </div>
@@ -171,22 +153,22 @@ function SheetBody({ product, onClose }) {
                     }}
                     className={`relative h-11 rounded-xl text-sm font-bold transition-colors ${active ? 'bg-ink text-bg' : 'border border-line bg-surface text-ink'}`}
                   >
-                    {s}
+                    {sizeLabel(s)}
                     <span className={`absolute right-1.5 top-1.5 h-1.5 w-1.5 rounded-full ${low ? 'bg-gold' : 'bg-emerald'}`} />
                   </motion.button>
                 )
               })}
             </div>
             <p className="mt-2 flex items-center gap-3 text-[11px] text-muted">
-              <span className="flex items-center gap-1"><span className="h-1.5 w-1.5 rounded-full bg-emerald" /> Mavjud</span>
-              <span className="flex items-center gap-1"><span className="h-1.5 w-1.5 rounded-full bg-gold" /> Kam qoldi</span>
+              <span className="flex items-center gap-1"><span className="h-1.5 w-1.5 rounded-full bg-emerald" /> {t('inStock')}</span>
+              <span className="flex items-center gap-1"><span className="h-1.5 w-1.5 rounded-full bg-gold" /> {t('lowStock')}</span>
             </p>
             <AnimatePresence>
               {showTable && (
                 <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden">
-                  <div className="mt-3 rounded-2xl bg-surface p-3 text-sm">
+                  <div className="mt-3 rounded-2xl bg-surface p-3 text-sm text-ink">
                     <div className="grid grid-cols-3 pb-1 text-[11px] font-bold uppercase tracking-wide text-muted">
-                      <span>Razmer</span><span>Ko‘krak</span><span>Son</span>
+                      <span>{t('size')}</span><span>{t('bust')}</span><span>{t('hip')}</span>
                     </div>
                     {SIZE_TABLE.map((r) => (
                       <div key={r.size} className={`grid grid-cols-3 rounded-lg px-1 py-1 ${r.size === size ? 'bg-gold-soft font-bold' : ''}`}>
@@ -199,34 +181,25 @@ function SheetBody({ product, onClose }) {
             </AnimatePresence>
           </div>
 
-          {/* Foyda va tarkib */}
+          {/* Tarkib */}
           <ul className="mt-6 space-y-2.5">
-            {product.features.map((f) => {
-              const [k, ...rest] = f.split(':')
+            {product.features.map((f, i) => {
+              const [k, ...rest] = tr(f).split(':')
               return (
-                <li key={f} className="flex gap-3 text-[14px] leading-snug text-ink">
+                <li key={i} className="flex gap-3 text-[14px] leading-snug text-ink">
                   <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rotate-45 bg-gold" />
-                  <span>
-                    {rest.length ? (
-                      <>
-                        <b>{k}:</b>
-                        {rest.join(':')}
-                      </>
-                    ) : (
-                      f
-                    )}
-                  </span>
+                  <span>{rest.length ? <><b>{k}:</b>{rest.join(':')}</> : k}</span>
                 </li>
               )
             })}
           </ul>
 
           {/* Ishonch belgilari */}
-          <div className="mt-6 space-y-2 rounded-[22px] bg-emerald-soft p-4">
-            {product.trust.map((t) => (
-              <div key={t.text} className="flex items-center gap-3 text-[13.5px] font-semibold text-ink">
-                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-surface text-lg">{t.icon}</span>
-                {t.text}
+          <div className="mt-6 space-y-2 rounded-[20px] bg-emerald-soft p-4">
+            {[['🛡️', 'trust1'], ['🚚', 'trust2'], ['✨', 'trust3']].map(([e, k]) => (
+              <div key={k} className="flex items-center gap-3 text-[13.5px] font-semibold text-ink">
+                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-surface text-lg">{e}</span>
+                {t(k)}
               </div>
             ))}
           </div>
@@ -248,17 +221,19 @@ function SheetBody({ product, onClose }) {
               <motion.span key={added ? 'go' : 'add'} initial={{ y: 10, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -10, opacity: 0 }} className="flex items-center gap-2">
                 {added ? (
                   <>
-                    <Icon.check size={20} /> Savatchaga o‘tish
+                    <Icon.check size={20} /> {t('goCart')}
                   </>
                 ) : (
-                  <>Savatchaga qo‘shish — {money(product.price)}</>
+                  <>
+                    {t('addToCart')} — {money(product.price)}
+                  </>
                 )}
               </motion.span>
             </AnimatePresence>
           </motion.button>
           {added && (
             <button onClick={() => setAdded(false)} className="mt-2 w-full text-center text-xs font-semibold text-muted">
-              Yana boshqa razmer/rang qo‘shish
+              {t('addAnother')}
             </button>
           )}
         </div>

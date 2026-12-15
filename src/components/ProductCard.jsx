@@ -5,7 +5,7 @@ import { haptic } from '../lib/telegram'
 import { useShop } from '../store/ShopContext'
 
 export default function ProductCard({ product, index = 0 }) {
-  const { openProduct, addItem, decProduct, productQty, showToast } = useShop()
+  const { openProduct, addItem, decProduct, productQty, showToast, t, tr } = useShop()
   const qty = productQty(product.id)
 
   const open = () => {
@@ -23,14 +23,12 @@ export default function ProductCard({ product, index = 0 }) {
       className="flex flex-col"
     >
       <div className="relative">
-        <button onClick={open} className="block aspect-[3/4] w-full overflow-hidden rounded-[20px] bg-surface-2 shadow-soft">
-          <ProductImage product={product} className="transition-transform duration-500 hover:scale-105" />
+        <button onClick={open} className="block aspect-[3/4] w-full overflow-hidden rounded-[18px] bg-surface-2 shadow-soft">
+          <ProductImage product={product} className="object-top" />
         </button>
         <div className="pointer-events-none absolute left-2 top-2 flex flex-col items-start gap-1">
           <span className="rounded-full bg-sale px-2 py-0.5 text-[10px] font-extrabold text-white">−{discountPct(product)}%</span>
-          {product.badge && !product.badge.startsWith('−') && (
-            <span className="rounded-full bg-surface/90 px-2 py-0.5 text-[10px] font-bold text-ink backdrop-blur">{product.badge}</span>
-          )}
+          {product.badge && <span className="rounded-full bg-black/45 px-2 py-0.5 text-[10px] font-bold text-white backdrop-blur">{tr(product.badge)}</span>}
         </div>
         <div className="absolute bottom-2 right-2">
           <AnimatePresence mode="popLayout" initial={false}>
@@ -43,10 +41,10 @@ export default function ProductCard({ product, index = 0 }) {
                 whileTap={{ scale: 0.85 }}
                 onClick={() => {
                   addItem(product.id)
-                  showToast('Savatchaga qo‘shildi ✓')
+                  showToast(t('added'))
                 }}
                 className="grid h-9 w-9 place-items-center rounded-full bg-surface text-ink shadow-lift"
-                aria-label="Savatchaga qo‘shish"
+                aria-label={t('addToCart')}
               >
                 <Icon.plus size={20} />
               </motion.button>
@@ -59,9 +57,7 @@ export default function ProductCard({ product, index = 0 }) {
         </div>
       </div>
       <button onClick={open} className="mt-2 px-1 text-left">
-        <h3 className="line-clamp-2 text-[13.5px] font-semibold leading-snug text-ink">
-          {product.name} <span className="text-muted">— {product.colors[0].name}</span>
-        </h3>
+        <h3 className="line-clamp-2 text-[13.5px] font-semibold leading-snug text-ink">{tr(product.name)}</h3>
         <div className="mt-1">
           <Price product={product} />
         </div>
