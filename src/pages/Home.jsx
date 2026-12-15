@@ -59,7 +59,7 @@ export default function Home() {
         <motion.button
           whileTap={{ scale: 0.98 }}
           onClick={() => pick('sale')}
-          style={{ background: 'linear-gradient(90deg,#a63d3d,#c9774e)' }}
+          style={{ background: 'linear-gradient(90deg,#6b1d2c,#a8743a)' }}
           className="flex w-full items-center justify-between rounded-2xl px-4 py-2.5 text-left text-white shadow-soft"
         >
           <span className="text-[14px] font-bold">🔥 {t('saleBanner')}</span>

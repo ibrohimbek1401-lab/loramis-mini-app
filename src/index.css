@@ -2,32 +2,32 @@
 
 /* Rang palitrasi — Telegram mavzusiga qarab (light/dark) almashadi */
 :root {
-  --bg: #f6efe4;          /* qaymoqrang fon */
-  --surface: #fffaf3;     /* kartochkalar */
-  --surface-2: #efe4d3;   /* ikkilamchi bloklar */
-  --ink: #2b2118;         /* asosiy matn — to'q jigarrang */
-  --muted: #8a7764;       /* ikkilamchi matn */
-  --line: #e4d6c2;        /* chiziqlar */
-  --gold: #b48a4e;        /* oltinrang aksent */
-  --gold-soft: #e9d5b0;
-  --emerald: #0f4c3a;     /* to'q zumrad */
-  --emerald-soft: #d7e6de;
-  --sale: #a63d3d;
+  --bg: #f7f0e3;          /* do'kon devoridek krem fon */
+  --surface: #fffaf2;     /* kartochkalar */
+  --surface-2: #f0e5d2;   /* ikkilamchi bloklar */
+  --ink: #2a1419;         /* asosiy matn — to'q bordo-jigarrang */
+  --muted: #8b7466;       /* ikkilamchi matn */
+  --line: #e6d7c0;        /* chiziqlar */
+  --gold: #b8913f;        /* oltin (logo va javonlar) */
+  --gold-soft: #efdcae;
+  --emerald: #6b1d2c;     /* asosiy rang — Loramis bordosi */
+  --emerald-soft: #f3dfe1;
+  --sale: #c2412f;
   --shadow: 43 33 24;
 }
 
 [data-theme="dark"] {
-  --bg: #15110d;
-  --surface: #1f1914;
-  --surface-2: #2a221b;
-  --ink: #f3e9da;
-  --muted: #a8967f;
-  --line: #3a2f25;
-  --gold: #d2ab6c;
-  --gold-soft: #4a3b26;
-  --emerald: #2f7d63;
-  --emerald-soft: #1d3a30;
-  --sale: #e07b6f;
+  --bg: #140c0e;
+  --surface: #1f1417;
+  --surface-2: #2b1d21;
+  --ink: #f5e9dc;
+  --muted: #ab958a;
+  --line: #3b2a2e;
+  --gold: #d9b26a;
+  --gold-soft: #4a3922;
+  --emerald: #9c3045;
+  --emerald-soft: #3a1a21;
+  --sale: #ef7b68;
   --shadow: 0 0 0;
 }
 

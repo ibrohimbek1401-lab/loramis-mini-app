@@ -18,7 +18,7 @@ export function initTelegram() {
 export function applyTheme(scheme) {
   const dark = scheme === 'dark'
   document.documentElement.dataset.theme = dark ? 'dark' : 'light'
-  const bg = dark ? '#15110d' : '#f6efe4'
+  const bg = dark ? '#140c0e' : '#f7f0e3'
   if (atLeast('6.1')) {
     tg.setHeaderColor(bg)
     tg.setBackgroundColor(bg)
@@ -73,8 +73,8 @@ export function useMainButton({ text, visible, onClick, loading = false, disable
     if (!visible) return void mb.hide()
     mb.setParams({
       text,
-      color: isDark() ? '#d2ab6c' : '#0f4c3a',
-      text_color: isDark() ? '#15110d' : '#ffffff',
+      color: isDark() ? '#9c3045' : '#6b1d2c',
+      text_color: '#ffffff',
       is_active: !disabled,
       is_visible: true,
     })
