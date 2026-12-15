@@ -21,9 +21,10 @@ export const L = {
     ],
     sizes: 'Razmerlar',
     cat_kicker: 'Kolleksiya',
-    cat_title: 'Modellar',
+    cat_title: 'Kolleksiya',
     order: 'Buyurtma',
     cat_all: 'Butun katalog Telegram’da',
+    cat_all_short: 'Hammasi',
     how_kicker: 'Oson va tez',
     how_title: 'Qanday buyurtma beriladi',
     how: [
@@ -56,9 +57,10 @@ export const L = {
     ],
     sizes: 'Размеры',
     cat_kicker: 'Коллекция',
-    cat_title: 'Модели',
+    cat_title: 'Коллекция',
     order: 'Заказать',
     cat_all: 'Весь каталог в Telegram',
+    cat_all_short: 'Все',
     how_kicker: 'Просто и быстро',
     how_title: 'Как сделать заказ',
     how: [
