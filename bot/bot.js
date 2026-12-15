@@ -233,14 +233,52 @@ export function createBot({ api, store, adminChatId, webAppUrl = DEFAULT_WEBAPP,
   return { handleUpdate }
 }
 
+// Token yo'q bo'lsa — terminalda yashirin so'rab, bot/.env ga saqlaydi
+async function askToken() {
+  if (!process.stdin.isTTY) return ''
+  process.stdout.write('BotFather bergan tokenni qo‘ying va Enter bosing (ekranda ko‘rinmaydi): ')
+  const token = await new Promise((resolve) => {
+    let buf = ''
+    process.stdin.setRawMode(true)
+    process.stdin.resume()
+    process.stdin.setEncoding('utf8')
+    const onData = (chunk) => {
+      for (const ch of chunk) {
+        if (ch === '\r' || ch === '\n') {
+          process.stdin.setRawMode(false)
+          process.stdin.pause()
+          process.stdin.off('data', onData)
+          process.stdout.write('\n')
+          return resolve(buf.trim())
+        }
+        if (ch === '\u0003') process.exit(1)
+        if (ch === '\u007f') buf = buf.slice(0, -1)
+        else buf += ch
+      }
+    }
+    process.stdin.on('data', onData)
+  })
+  if (!/^\d+:[\w-]{30,}$/.test(token)) {
+    console.error('❌ Bu token emasga o‘xshaydi. Format: 1234567890:AAF...')
+    return ''
+  }
+  const envPath = fileURLToPath(new URL('.env', HERE))
+  const base = existsSync(envPath) ? readFileSync(envPath, 'utf8') : readFileSync(fileURLToPath(new URL('.env.example', HERE)), 'utf8')
+  const next = /^BOT_TOKEN=.*$/m.test(base) ? base.replace(/^BOT_TOKEN=.*$/m, `BOT_TOKEN=${token}`) : `BOT_TOKEN=${token}\n${base}`
+  writeFileSync(envPath, next)
+  console.log('💾 Token bot/.env ga saqlandi.')
+  return token
+}
+
 // ——— Long polling ———
 async function main() {
   try {
     process.loadEnvFile(fileURLToPath(new URL('.env', HERE)))
   } catch {}
-  const token = process.env.BOT_TOKEN
+  let token = (process.env.BOT_TOKEN || '').trim()
+  if (!token) token = await askToken()
   if (!token) {
-    console.error('BOT_TOKEN topilmadi. bot/.env.example faylini bot/.env qilib nusxalang va tokenni yozing.')
+    console.error('BOT_TOKEN topilmadi.')
     process.exit(1)
   }
   const api = createApi(token)
